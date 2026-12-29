@@ -26,9 +26,9 @@ INK 🌿 PAPER
 Proof Ω.
 ```
 
-The native textarea is read-only for direct text entry to avoid harvesting arbitrary user input, but remains genuinely focusable and selectable. Use Home/End, arrows and Shift to select. The bench's explicit offset controls can make a native half-open range even when its endpoints bisect a supplementary character. Actual selectionStart, selectionEnd and selectionDirection are shown separately from the whole-surrogate-safe range.
+The native textarea is read-only for direct text entry to avoid harvesting arbitrary user input, but remains genuinely focusable and selectable. Use the explicit Control/Command+Home or End and Shift+Left/Right shortcuts, which call the actual native selection API because read-only caret navigation differs by browser. Shift+arrows move by whole code points, not grapheme clusters. The bench's explicit offset controls can make a native half-open range even when its endpoints bisect a supplementary character. Actual selectionStart, selectionEnd and selectionDirection are shown separately from the whole-surrogate-safe range.
 
-1. Select INK using the actual native keyboard (Control+Home followed by three Shift+Right presses). Native range 0–3 is reported; the applied snapshot remains at its opening caret until Apply.
+1. Select INK using the read-only keyboard shortcuts (Control+Home followed by three Shift+Right presses) that drive the actual native selection. Native range 0–3 is reported; the applied snapshot remains at its opening caret until Apply.
 2. Apply selection proof captures the actual safe selected range without changing text. Replace with the Bullet token via the native text-control setRangeText API. The produced range selects the inserted token (0–1). Undo returns to the previous applied text and range.
 3. Request start5/end6 backward in the original Folio. The herb's surrogate pair occupies units4 and5; the actual requested selection is 5–6, while the safe range expands to4–6. The safe selected text is 🌿 and the retained prefix is INK plus its space. The draft SVG distinguishes the actual partial selection from the safe edit range text receipt.
 4. Choose Moon and Replace. The actual native text becomes INK 🌙 PAPER, followed by the original second line. The inserted pair is selected at4–6 forward.
