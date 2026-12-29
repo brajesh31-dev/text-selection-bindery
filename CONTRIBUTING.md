@@ -1,0 +1,3 @@
+# Contribution
+
+Provide one fixed specimen, native start/end/direction and chosen synthetic edit token and operation, plus expected and actual retained text. Add a focused independent oracle or native browser regression. Run model tests and hosted-style Chromium tests where available. Preserve real selection APIs, read-only synthetic source, whole-surrogate policy, 48-unit bound, applied-state separation and local-only operation. Avoid adding arbitrary text capture, clipboard reading, copied assets or unsupported grapheme claims. Report only observed verification; use the private security process for vulnerabilities.
