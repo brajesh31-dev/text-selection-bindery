@@ -1,0 +1,11 @@
+export const specimens=Object.freeze({folio:'INK 🌿 PAPER\nProof Ω.',accent:'Café e\u0301 / Proof',marks:'A 🌙 B 𝄞 C'});
+export const tokens=Object.freeze({dot:'•',omega:'Ω',moon:'🌙',space:' '});
+export const MAX=48;
+export const initial=Object.freeze({text:specimens.folio,start:0,end:0,direction:'forward'});
+const high=c=>c>=0xd800&&c<=0xdbff,low=c=>c>=0xdc00&&c<=0xdfff;
+export function wellFormed(s){if(typeof s!=='string')return false;for(let i=0;i<s.length;i++){let c=s.charCodeAt(i);if(high(c)){if(!low(s.charCodeAt(i+1)))return false;i++}else if(low(c))return false;}return true}
+function bounded(s){if(!wellFormed(s)||s.length>MAX||s.includes('\r'))throw Error('Invalid bounded specimen')}
+export function safeRange(text,start,end,direction='forward'){bounded(text);if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<start||end>text.length||!['forward','backward','none'].includes(direction))throw Error('Invalid ordered offsets');let split=i=>i>0&&i<text.length&&high(text.charCodeAt(i-1))&&low(text.charCodeAt(i));if(start===end){if(split(start))start=end=start+1;}else{if(split(start))start--;if(split(end))end++;}return {start,end,direction}}
+export function inspect(s){let r=safeRange(s.text,s.start,s.end,s.direction);return {safe:r,changed:r.start!==s.start||r.end!==s.end,before:s.text.slice(0,r.start),selected:s.text.slice(r.start,r.end),after:s.text.slice(r.end)}}
+export function edit(s,token,operation){bounded(token);if(!Object.values(tokens).includes(token)||!['replace','insert-after'].includes(operation))throw Error('Invalid edit');let {safe}=inspect(s),a=operation==='replace'?safe.start:safe.end,b=safe.end,text=s.text.slice(0,a)+token+s.text.slice(b);bounded(text);return {a,b,next:Object.freeze({text,start:a,end:a+token.length,direction:'forward'})}}
+export class Editor{constructor(){this.reset()}reset(){this.current=initial;this.history=[]}commit(s){let safe=safeRange(s.text,s.start,s.end,s.direction);if(safe.start!==s.start||safe.end!==s.end)throw Error('Applied range must preserve surrogate pairs');let next=Object.freeze({text:s.text,...safe});if(JSON.stringify(next)===JSON.stringify(this.current))return false;this.history.push(this.current);if(this.history.length>32)this.history.shift();this.current=next;return true}undo(){if(!this.history.length)return false;this.current=this.history.pop();return true}}
