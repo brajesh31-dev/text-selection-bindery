@@ -1,0 +1,15 @@
+name: Selection model discrepancy
+description: Report a synthetic UTF-16 range or edit mismatch
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Fixed specimen, range, token and operation
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Expected and actual safe edit receipts
+    validations:
+      required: true
