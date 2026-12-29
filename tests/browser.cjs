@@ -24,6 +24,10 @@ async function journey(browser,url,width,motion){
  await page.goto(url+'lab.html');await page.locator('#draft-chart rect').first().waitFor();const opening='INK 🌿 PAPER\nProof Ω.',moon='INK 🌙 PAPER\nProof Ω.',inserted='INK 🌙• PAPER\nProof Ω.';let control=page.locator('#text');
  await native(page,opening,0,0,'forward');await applied(page,opening,0,0,'forward');assert.equal(await page.locator('#draft-chart line[data-caret="0"]').count(),1);
  await control.focus();await page.keyboard.press('Control+Home');for(let i=0;i<3;i++)await page.keyboard.press('Shift+ArrowRight');await native(page,opening,0,3,'forward');await applied(page,opening,0,0,'forward');await text(page,'selected','INK');assert.equal(await page.locator('#draft-chart rect[data-index="2"]').getAttribute('x'),'64');
+ await page.keyboard.press('Shift+ArrowRight');await page.keyboard.press('Shift+ArrowRight');
+ await native(page,opening,0,6,'forward');await text(page,'selected','INK 🌿');
+ await page.keyboard.press('Shift+ArrowLeft');await page.keyboard.press('Shift+ArrowLeft');
+ await native(page,opening,0,3,'forward');await applied(page,opening,0,0,'forward');
  if(width<=390)await page.locator('#apply').tap();else await page.locator('#apply').click();await applied(page,opening,0,3,'forward');
  await page.locator('#replace').click();await native(page,'• 🌿 PAPER\nProof Ω.',0,1,'forward');await applied(page,'• 🌿 PAPER\nProof Ω.',0,1,'forward');await page.locator('#undo').click();await native(page,opening,0,3,'forward');
  await request(page,5,6,'backward');await native(page,opening,5,6,'backward',4,6);await text(page,'selected','🌿');assert.equal(await page.locator('#draft-chart rect[data-index="5"]').getAttribute('data-selected'),'true');assert.equal(await page.locator('#draft-chart rect[data-index="4"]').getAttribute('data-selected'),'false');await applied(page,opening,0,3,'forward');
