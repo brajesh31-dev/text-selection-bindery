@@ -1,0 +1,3 @@
+# Design
+
+An imagined editorial bindery uses warm paper, dark ink, and a rust-colored selection mark. The original cover depicts the opening word group's twelve code units with positions and hex identifiers, including a selected surrogate pair. Large serif headings and compact monospace proof labels make the technical content approachable. The bench juxtaposes native selectable text with raw draft and safe range receipts, retained portions, applied text and exact offset-index ribbons. Visual charts render actual code-unit positions rather than attempting to simulate typographic caret pixels. On narrow screens the settings stack and the SVG scales within its container. Reduced motion disables the restrained button transitions.
