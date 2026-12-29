@@ -8,6 +8,24 @@ function receipt(){let s=read(),r=inspect(s);$('native').textContent=s.start+'â€
 function applied(){let s=editor.current;$('applied').textContent=s.start+'â€“'+s.end+' / '+s.direction;$('applied-text').textContent=s.text;draw('applied-chart',s);$('history').textContent=String(editor.history.length);$('undo').disabled=!editor.history.length}
 function restore(s){control.value=s.text;control.setSelectionRange(s.start,s.end,s.direction);$('start').value=String(s.start);$('end').value=String(s.end);$('direction').value=s.direction;receipt();}
 function commit(){let changed=editor.commit(read());receipt();applied();return changed}
+// Read-only textareas do not expose reliable caret movement in every browser.
+// These explicit keyboard shortcuts use the actual native selection API.
+control.addEventListener('keydown',e=>{
+  if(e.altKey||e.isComposing)return;
+  let s=read();
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&['Home','End'].includes(e.key)){
+    e.preventDefault();let at=e.key==='Home'?0:s.text.length;
+    control.setSelectionRange(at,at,'forward');receipt();return;
+  }
+  if(!e.shiftKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();let {safe}=inspect(s),back=safe.direction==='backward';
+  let anchor=back?safe.end:safe.start,focus=back?safe.start:safe.end;
+  let boundaries=[0];for(let c of s.text)boundaries.push(boundaries.at(-1)+c.length);
+  if(e.key==='ArrowRight')focus=boundaries.find(i=>i>focus)??s.text.length;
+  else focus=boundaries.filter(i=>i<focus).at(-1)??0;
+  control.setSelectionRange(Math.min(anchor,focus),Math.max(anchor,focus),
+    focus<anchor?'backward':'forward');receipt();
+});
 for(let evt of ['select','keyup','pointerup','focus'])control.addEventListener(evt,receipt);
 document.addEventListener('selectionchange',()=>{if(document.activeElement===control)receipt()});
 $('select-range').addEventListener('click',()=>{let a=$('start').valueAsNumber,b=$('end').valueAsNumber,d=$('direction').value;try{inspect({text:control.value,start:a,end:b,direction:d});control.focus();control.setSelectionRange(a,b,d);receipt();$('status').textContent='Native range selected; applied proof unchanged.';}catch(e){$('status').textContent=e.message;}});
