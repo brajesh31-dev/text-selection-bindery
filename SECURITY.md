@@ -1,0 +1,3 @@
+# Security and privacy
+
+Use private vulnerability reporting where available; do not publish private text, clipboard records or exploit details. The demo limits direct text entry by using a native selectable read-only textarea. It performs only fixed synthetic token edits, validating bounded, well-formed UTF-16 before applying native text-control operations. No clipboard API, external text input, accounts, persistence, remote service or analytics. Text receipts use textContent; code units use safe DOM-created SVG elements. Same-origin content security policy restricts scripts, styles and images and prohibits forms and object embedding. Workflow actions are pinned; tests assert local-only requests.
